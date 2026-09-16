@@ -26,6 +26,9 @@ export function Footer() {
         <p className="text-center text-[0.75rem] tracking-wide text-bg/45">
           &copy; {year} {business.name}. All rights reserved.
         </p>
+        <p className="mt-1.5 text-center text-[0.6875rem] tracking-wide text-bg/30">
+          Powered by EezyMarketing
+        </p>
       </div>
     </footer>
   );
