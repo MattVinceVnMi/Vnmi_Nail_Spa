@@ -29,7 +29,7 @@ const sans = Inter({
   display: 'swap',
 });
 
-const SITE_URL = 'https://vmi-nail-spa.vercel.app'; // TODO(vince): real domain
+const SITE_URL = 'https://vnminailspa.com';
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
