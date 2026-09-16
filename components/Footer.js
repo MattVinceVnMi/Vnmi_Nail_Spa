@@ -24,7 +24,7 @@ export function Footer() {
     <footer className="border-t border-bg/10 bg-espresso">
       <div className="shell py-8">
         <p className="text-center text-[0.75rem] tracking-wide text-bg/45">
-          &copy; {year} {business.name}. All rights reserved.
+          &copy; {year} {business.name}. Made with ❤️
         </p>
         <p className="mt-1.5 text-center text-[0.6875rem] tracking-wide text-bg/30">
           Powered by EezyMarketing
