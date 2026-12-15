@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Image from 'next/image';
+import { getImageProps } from 'next/image';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Phone } from 'lucide-react';
 import { business } from '@/data/business';
@@ -31,6 +31,24 @@ const HEADLINE = ['Beautiful nails.', 'Thoughtful care.', 'Boca Raton.'];
 export function Hero() {
   const reduced = useReducedMotion();
   const [videoOk, setVideoOk] = useState(false);
+  const { props: desktopHeroProps } = getImageProps({
+    src: media.hero.src,
+    alt: media.hero.alt,
+    width: media.hero.width,
+    height: media.hero.height,
+    sizes: '100vw',
+    loading: 'eager',
+    fetchPriority: 'high',
+  });
+  const { props: mobileHeroProps } = getImageProps({
+    src: media.hero.mobileSrc,
+    alt: media.hero.alt,
+    width: media.hero.mobileWidth,
+    height: media.hero.mobileHeight,
+    sizes: '100vw',
+    loading: 'eager',
+    fetchPriority: 'high',
+  });
 
   useEffect(() => {
     if (reduced || !media.hero.video) return;
@@ -83,7 +101,7 @@ export function Hero() {
         {videoOk ? (
           <video
             className="absolute inset-0 h-full w-full object-cover"
-            poster={media.hero.src}
+            poster={desktopHeroProps.src}
             autoPlay
             muted
             loop
@@ -93,24 +111,11 @@ export function Hero() {
             <source src={media.hero.video} type="video/mp4" />
           </video>
         ) : (
-          <>
-            <Image
-              src={media.hero.mobileSrc}
-              alt={media.hero.alt}
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover sm:hidden"
-            />
-            <Image
-              src={media.hero.src}
-              alt={media.hero.alt}
-              fill
-              priority
-              sizes="100vw"
-              className="hidden object-cover sm:block"
-            />
-          </>
+          <picture>
+            <source media="(max-width: 639px)" srcSet={mobileHeroProps.srcSet} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img {...desktopHeroProps} className="absolute inset-0 h-full w-full object-cover" />
+          </picture>
         )}
       </motion.div>
 

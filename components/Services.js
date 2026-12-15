@@ -1,12 +1,12 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
 import { ChevronDown } from 'lucide-react';
 import { services, serviceCategories } from '@/data/services';
 import { media } from '@/data/media';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Reveal, RevealGroup, RevealItem } from '@/components/ui/Reveal';
+import { LazyImage } from '@/components/ui/LazyImage';
 
 /**
  * Services menu.
@@ -185,7 +185,7 @@ function CategoryBlock({ category, open, onToggle, desktopHidden }) {
           <div className="pb-6 lg:pb-0">
             {image && (
               <div className="relative mb-8 aspect-[21/9] overflow-hidden">
-                <Image
+                <LazyImage
                   src={image.src}
                   alt={image.alt}
                   fill

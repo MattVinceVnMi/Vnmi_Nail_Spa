@@ -1,6 +1,6 @@
-import Image from 'next/image';
 import { media } from '@/data/media';
 import { Reveal } from '@/components/ui/Reveal';
+import { LazyImage } from '@/components/ui/LazyImage';
 
 /**
  * "Our Story" — the two-column image + copy block from Nail Mark's About
@@ -25,7 +25,7 @@ export function About() {
           {/* ---- image ---- */}
           <Reveal className="relative">
             <div className="relative aspect-[4/3] w-full overflow-hidden border border-border bg-surface-muted sm:aspect-[4/5]">
-              <Image
+              <LazyImage
                 src={media.about.src}
                 alt={media.about.alt}
                 fill

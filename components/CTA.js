@@ -1,8 +1,8 @@
-import Image from 'next/image';
 import { Phone, Navigation } from 'lucide-react';
 import { business } from '@/data/business';
 import { media } from '@/data/media';
 import { Reveal } from '@/components/ui/Reveal';
+import { LazyImage } from '@/components/ui/LazyImage';
 import { Button } from '@/components/ui/Button';
 import { BookButton } from '@/components/ui/BookButton';
 
@@ -17,7 +17,13 @@ export function CTA() {
   return (
     <section id="book" aria-label="Book an appointment" className="relative overflow-hidden bg-espresso">
       <div aria-hidden="true" className="absolute inset-0">
-        <Image src={media.hero.src} alt="" fill sizes="100vw" className="object-cover opacity-25" />
+        <LazyImage
+          src={media.hero.src}
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover opacity-25"
+        />
         <div className="absolute inset-0 bg-espresso/80" />
       </div>
 

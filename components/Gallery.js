@@ -7,6 +7,7 @@ import { X, ChevronLeft, ChevronRight, Plus } from 'lucide-react';
 import { media } from '@/data/media';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { RevealGroup, RevealItem } from '@/components/ui/Reveal';
+import { LazyImage } from '@/components/ui/LazyImage';
 import { spring, ease, duration } from '@/lib/motion';
 
 /**
@@ -86,11 +87,15 @@ export function Gallery() {
                   item.featured ? 'aspect-square md:aspect-[4/5] md:h-full' : 'aspect-square'
                 }`}
               >
-                <Image
+                <LazyImage
                   src={item.src}
                   alt={item.alt}
                   fill
-                  sizes={item.featured ? '(max-width: 768px) 100vw, 50vw' : '(max-width: 768px) 50vw, 25vw'}
+                  sizes={
+                    item.featured
+                      ? '(max-width: 767px) 70vw, (max-width: 1279px) 50vw, 34rem'
+                      : '(max-width: 767px) 70vw, (max-width: 1279px) 25vw, 17rem'
+                  }
                   className="object-cover transition-transform duration-[520ms] ease-out md:group-hover:scale-[1.04]"
                 />
                 {/* Hover plate. opacity only — the tile never changes size, so
@@ -147,6 +152,7 @@ export function Gallery() {
                   src={items[index].src}
                   alt={items[index].alt}
                   fill
+                  loading="eager"
                   sizes="(max-width: 896px) 100vw, 896px"
                   className="object-contain"
                 />

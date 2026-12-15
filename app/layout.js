@@ -1,4 +1,3 @@
-import { Cormorant_Garamond, Inter } from 'next/font/google';
 import { business, buildLocalBusinessSchema } from '@/data/business';
 import { BookingModal } from '@/components/BookingModal';
 import { FloatingBook } from '@/components/FloatingBook';
@@ -11,23 +10,15 @@ import './globals.css';
  *     body copy, which is exactly why it is confined to headings.
  *   Inter — everything else. Boring on purpose.
  *
- * next/font self-hosts both and inlines the @font-face at build time: no
- * network request to Google at runtime, no FOUT, no layout shift from a
- * late-swapping fallback.
+ * Temporary network-safe fallback: define the same font CSS variables with
+ * local system stacks so builds do not depend on Google Fonts reachability.
+ * This keeps Tailwind font tokens unchanged and is easy to roll back.
  */
-const display = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600'],
-  style: ['normal', 'italic'],
-  variable: '--font-display',
-  display: 'swap',
-});
-
-const sans = Inter({
-  subsets: ['latin'],
-  variable: '--font-sans',
-  display: 'swap',
-});
+const TEMP_FONT_VARIABLES = {
+  '--font-display': 'Georgia, Times New Roman, serif',
+  '--font-sans':
+    'Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, system-ui, sans-serif',
+};
 
 const SITE_URL = 'https://vnminailspa.com';
 
@@ -75,7 +66,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable}`}>
+    <html lang="en" style={TEMP_FONT_VARIABLES}>
       <body>
         {/* Skip link — first focusable element on the page. */}
         <a
