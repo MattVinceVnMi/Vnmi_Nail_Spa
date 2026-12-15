@@ -86,7 +86,7 @@ export const business = {
    */
   tour: {
     url: 'https://vnmispa.com/',
-    poster: '/tour-poster.jpg',
+    poster: 'VNMiNailSpa/tour-poster',
     credit: 'media360plus.com',
   },
 

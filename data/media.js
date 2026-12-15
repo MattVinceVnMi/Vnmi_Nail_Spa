@@ -1,14 +1,16 @@
 /**
  * IMAGE MANIFEST
  *
- * Every image on the site is declared here once. The non-hero files in /public
- * use temporary stock photography at the correct dimensions and aspect ratios.
- * The hero assets remain intentionally unchanged until the final hero direction
- * and photography are approved.
+ * Every image on the site is declared here once.
  *
- * TO REPLACE: drop your photo into /public using the same filename and the
- * same aspect ratio. Nothing else changes. Update `alt` while you're there —
- * descriptive alt text is worth real local-SEO points on a salon site.
+ * Current delivery is via Cloudinary public IDs (folder: `VNMiNailSpa`) so
+ * Next's custom loader can request right-sized variants. Keep width/height and
+ * wrapper aspect ratios in sync when replacing assets.
+ *
+ * TO REPLACE: upload the new image to Cloudinary under the matching public ID
+ * in `VNMiNailSpa/*` (or update the `src` ID here), keeping the same aspect
+ * ratio. Update `alt` while you're there — descriptive alt text is worth real
+ * local-SEO points on a salon site.
  *
  * Aspect ratios are load-bearing. The wrappers reserve the box before the
  * image resolves, which is what keeps CLS at 0. If you swap in a photo with a
@@ -26,9 +28,9 @@ export const media = {
    * the phone never downloads the 2400px landscape at all (see the <picture>
    * element in components/Hero.js, which is what makes that true).
    *
-   * TO REPLACE: same filenames, same ratios — `/hero.jpg` at 3:2 and
-   * `/hero-mobile.jpg` at 3:4. They should read as the same room, not two
-   * different businesses.
+   * TO REPLACE: keep the same IDs and ratios — `VNMiNailSpa/hero` at 3:2 and
+   * `VNMiNailSpa/hero-mobile` at 3:4. They should read as the same room, not
+   * two different businesses.
    *
    * `video` is optional and null by default. Give it a path and the hero
    * plays it full-bleed behind the copy, on every breakpoint, with `src` as
@@ -40,10 +42,10 @@ export const media = {
    * single easiest way to make a salon site feel slow on someone's phone.
    */
   hero: {
-    src: '/hero.jpg',
+    src: 'VNMiNailSpa/hero',
     width: 2400,
     height: 1600,
-    mobileSrc: '/hero-mobile.jpg',
+    mobileSrc: 'VNMiNailSpa/hero-mobile',
     mobileWidth: 1200,
     mobileHeight: 1600,
     video: '/hero.mp4',
@@ -52,7 +54,7 @@ export const media = {
 
   // About / story portrait. 4:5 temporary stock image.
   about: {
-    src: '/about.jpg',
+    src: 'VNMiNailSpa/about',
     width: 1200,
     height: 1500,
     alt: 'A manicure in progress with precise nail care',
@@ -63,14 +65,14 @@ export const media = {
    * give it your strongest portrait shot (4:5). The rest are square (1:1).
    */
   gallery: [
-    { src: '/gallery-01.jpg', width: 1200, height: 1500, alt: 'Almond-shaped manicure in a deep purple finish', featured: true },
-    { src: '/gallery-02.jpg', width: 1000, height: 1000, alt: 'Curated nail polish colors ready for a manicure' },
-    { src: '/gallery-03.jpg', width: 1000, height: 1000, alt: 'Glossy purple manicure detail' },
-    { src: '/gallery-04.jpg', width: 1000, height: 1000, alt: 'Nail care service in progress' },
-    { src: '/gallery-05.jpg', width: 1000, height: 1000, alt: 'Pedicure detail with a rich red finish' },
-    { src: '/gallery-06.jpg', width: 1000, height: 1000, alt: 'Colorful painted nail detail' },
-    { src: '/gallery-07.jpg', width: 1000, height: 1000, alt: 'Almond-shaped manicure detail' },
-    { src: '/gallery-08.jpg', width: 1000, height: 1000, alt: 'Hand holding a nail polish jar' },
+    { src: 'VNMiNailSpa/gallery-01', width: 1200, height: 1500, alt: 'Almond-shaped manicure in a deep purple finish', featured: true },
+    { src: 'VNMiNailSpa/gallery-02', width: 1000, height: 1000, alt: 'Curated nail polish colors ready for a manicure' },
+    { src: 'VNMiNailSpa/gallery-03', width: 1000, height: 1000, alt: 'Glossy purple manicure detail' },
+    { src: 'VNMiNailSpa/gallery-04', width: 1000, height: 1000, alt: 'Nail care service in progress' },
+    { src: 'VNMiNailSpa/gallery-05', width: 1000, height: 1000, alt: 'Pedicure detail with a rich red finish' },
+    { src: 'VNMiNailSpa/gallery-06', width: 1000, height: 1000, alt: 'Colorful painted nail detail' },
+    { src: 'VNMiNailSpa/gallery-07', width: 1000, height: 1000, alt: 'Almond-shaped manicure detail' },
+    { src: 'VNMiNailSpa/gallery-08', width: 1000, height: 1000, alt: 'Hand holding a nail polish jar' },
   ],
 
   /**
@@ -80,28 +82,28 @@ export const media = {
   pillars: [
     {
       id: 'sanitation',
-      src: '/pillar-sanitation.jpg',
+      src: 'VNMiNailSpa/pillar-sanitation',
       width: 1200,
       height: 900,
       alt: 'Careful manicure service with professional tools',
     },
     {
       id: 'products',
-      src: '/pillar-products.jpg',
+      src: 'VNMiNailSpa/pillar-products',
       width: 1200,
       height: 900,
       alt: 'Nail polish colors prepared for a professional service',
     },
     {
       id: 'unhurried',
-      src: '/pillar-unhurried.jpg',
+      src: 'VNMiNailSpa/pillar-unhurried',
       width: 1200,
       height: 900,
       alt: 'Pedicure detail with a polished red finish',
     },
     {
       id: 'finished',
-      src: '/pillar-finished.jpg',
+      src: 'VNMiNailSpa/pillar-finished',
       width: 1200,
       height: 900,
       alt: 'A finished almond-shaped manicure',
@@ -113,13 +115,13 @@ export const media = {
    * category, matched by `id`; replace with V&Mi photography when available.
    */
   categories: [
-    { id: 'manicure', src: '/category-manicure.jpg', width: 1680, height: 720, alt: 'Manicure service in progress' },
-    { id: 'pedicure', src: '/category-pedicure.jpg', width: 1680, height: 720, alt: 'Pedicure detail with polished toes' },
-    { id: 'dipping-powder', src: '/category-dipping-powder.jpg', width: 1680, height: 720, alt: 'Glossy purple manicure detail' },
-    { id: 'enhancements', src: '/category-enhancements.jpg', width: 1680, height: 720, alt: 'Almond-shaped manicure detail' },
-    { id: 'waxing', src: '/category-waxing.jpg', width: 1680, height: 720, alt: 'Polished manicure detail' },
-    { id: 'add-ons', src: '/category-add-ons.jpg', width: 1680, height: 720, alt: 'Nail polish colors ready for a custom finish' },
-    { id: 'kids', src: '/category-kids.jpg', width: 1680, height: 720, alt: 'Playful nail art detail' },
+    { id: 'manicure', src: 'VNMiNailSpa/category-manicure', width: 1680, height: 720, alt: 'Manicure service in progress' },
+    { id: 'pedicure', src: 'VNMiNailSpa/category-pedicure', width: 1680, height: 720, alt: 'Pedicure detail with polished toes' },
+    { id: 'dipping-powder', src: 'VNMiNailSpa/category-dipping-powder', width: 1680, height: 720, alt: 'Glossy purple manicure detail' },
+    { id: 'enhancements', src: 'VNMiNailSpa/category-enhancements', width: 1680, height: 720, alt: 'Almond-shaped manicure detail' },
+    { id: 'waxing', src: 'VNMiNailSpa/category-waxing', width: 1680, height: 720, alt: 'Polished manicure detail' },
+    { id: 'add-ons', src: 'VNMiNailSpa/category-add-ons', width: 1680, height: 720, alt: 'Nail polish colors ready for a custom finish' },
+    { id: 'kids', src: 'VNMiNailSpa/category-kids', width: 1680, height: 720, alt: 'Playful nail art detail' },
   ],
 };
 

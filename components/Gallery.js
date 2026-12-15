@@ -90,7 +90,11 @@ export function Gallery() {
                   src={item.src}
                   alt={item.alt}
                   fill
-                  sizes={item.featured ? '(max-width: 768px) 100vw, 50vw' : '(max-width: 768px) 50vw, 25vw'}
+                  sizes={
+                    item.featured
+                      ? '(max-width: 767px) 70vw, (max-width: 1279px) 50vw, 34rem'
+                      : '(max-width: 767px) 70vw, (max-width: 1279px) 25vw, 17rem'
+                  }
                   className="object-cover transition-transform duration-[520ms] ease-out md:group-hover:scale-[1.04]"
                 />
                 {/* Hover plate. opacity only — the tile never changes size, so
