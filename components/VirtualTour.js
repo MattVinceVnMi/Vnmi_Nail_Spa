@@ -1,11 +1,11 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Play, Maximize2, Loader2 } from 'lucide-react';
 import { business } from '@/data/business';
 import { Reveal } from '@/components/ui/Reveal';
+import { LazyImage } from '@/components/ui/LazyImage';
 import { ease, duration, spring } from '@/lib/motion';
 
 /**
@@ -92,7 +92,7 @@ export function VirtualTour() {
                 aria-label="Start the 360 degree virtual tour"
                 className="group absolute inset-0 h-full w-full"
               >
-                <Image
+                <LazyImage
                   src={business.tour.poster}
                   alt="A manicure service in progress"
                   fill

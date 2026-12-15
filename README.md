@@ -38,6 +38,12 @@ The loader still supports local `/public/*.jpg` paths via Cloudinary
 The loader uses `q_auto:eco` by default (for lower bandwidth) while still
 respecting explicit non-default `quality` values passed to `next/image`.
 
+Below-the-fold images use the `LazyImage` wrapper in
+[components/ui/LazyImage.js](./components/ui/LazyImage.js). An image is not
+mounted—and therefore its Cloudinary URL is not requested—until its slot enters
+the viewport. The hero stays eager because it is the primary above-the-fold/LCP
+asset, and the gallery lightbox loads eagerly only after a visitor opens it.
+
 ## File structure
 
 ```

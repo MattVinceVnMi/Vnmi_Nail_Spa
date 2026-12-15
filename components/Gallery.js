@@ -7,6 +7,7 @@ import { X, ChevronLeft, ChevronRight, Plus } from 'lucide-react';
 import { media } from '@/data/media';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { RevealGroup, RevealItem } from '@/components/ui/Reveal';
+import { LazyImage } from '@/components/ui/LazyImage';
 import { spring, ease, duration } from '@/lib/motion';
 
 /**
@@ -86,7 +87,7 @@ export function Gallery() {
                   item.featured ? 'aspect-square md:aspect-[4/5] md:h-full' : 'aspect-square'
                 }`}
               >
-                <Image
+                <LazyImage
                   src={item.src}
                   alt={item.alt}
                   fill
@@ -151,6 +152,7 @@ export function Gallery() {
                   src={items[index].src}
                   alt={items[index].alt}
                   fill
+                  loading="eager"
                   sizes="(max-width: 896px) 100vw, 896px"
                   className="object-contain"
                 />

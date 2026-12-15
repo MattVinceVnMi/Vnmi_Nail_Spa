@@ -1,7 +1,7 @@
-import Image from 'next/image';
 import { ShieldCheck, Leaf, Clock3, Sparkles } from 'lucide-react';
 import { media } from '@/data/media';
 import { Reveal, RevealGroup, RevealItem } from '@/components/ui/Reveal';
+import { LazyImage } from '@/components/ui/LazyImage';
 
 /**
  * "The difference" — Nail Mark's Why section, which is a dark band of cards
@@ -80,7 +80,7 @@ export function Studio() {
                 className="group border border-bg/10 bg-espresso transition-colors duration-hover ease-out md:hover:bg-[#332B24]"
               >
                 <div className="relative aspect-[4/3] overflow-hidden">
-                  <Image
+                  <LazyImage
                     src={image.src}
                     alt={image.alt}
                     fill
