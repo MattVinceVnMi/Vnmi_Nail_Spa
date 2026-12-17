@@ -38,6 +38,12 @@ The loader still supports local `/public/*.jpg` paths via Cloudinary
 The loader uses `q_auto:eco` by default (for lower bandwidth) while still
 respecting explicit non-default `quality` values passed to `next/image`.
 
+The hero background video is a Cloudinary video asset too (`media.hero.video`,
+public ID `VNMiNailSpa/hero`, delivered via `video/upload` with
+`f_auto,q_auto:eco,ac_none` — 720p on desktop, a 540×960 9:16 crop on phones).
+Upload the full-quality master; Cloudinary does the encoding. If the video is
+missing or fails to load, the hero falls back to the image pair underneath it.
+
 Below-the-fold images use the `LazyImage` wrapper in
 [components/ui/LazyImage.js](./components/ui/LazyImage.js). An image is not
 mounted—and therefore its Cloudinary URL is not requested—until its slot enters

@@ -32,14 +32,17 @@ export const media = {
    * `VNMiNailSpa/hero-mobile` at 3:4. They should read as the same room, not
    * two different businesses.
    *
-   * `video` is optional and null by default. Give it a path and the hero
-   * plays it full-bleed behind the copy, on every breakpoint, with `src` as
-   * the poster and as the fallback whenever the gates in <Hero> say no —
-   * reduced-motion or a reported 2g/3g/Data-Saver connection. Muted, looped,
-   * no controls: it's wallpaper, not content. Strip the audio track before
-   * dropping a file in — `ffmpeg -i in.mp4 -an -c:v libx264 -crf 26 out.mp4`
-   * keeps quality reasonable while cutting size, since a hero video is the
-   * single easiest way to make a salon site feel slow on someone's phone.
+   * `video` is an optional Cloudinary *video* public ID (null disables it).
+   * It plays full-bleed over the image pair, which stays underneath as the
+   * fallback whenever the gates in <Hero> say no — reduced-motion, a reported
+   * 2g/3g/Data-Saver connection, or the video failing to load. Muted, looped,
+   * no controls: it's wallpaper, not content.
+   *
+   * Cloudinary does the encoding (see `cloudinaryVideoUrl` and <Hero>): format
+   * and quality per browser, audio stripped, 720p on desktop and a 9:16 centre
+   * crop on phones. Upload the full-quality master; don't pre-compress it.
+   * Video and image public IDs live in separate namespaces on Cloudinary, so
+   * this `VNMiNailSpa/hero` does not collide with the image of the same ID.
    */
   hero: {
     src: 'VNMiNailSpa/hero',
@@ -48,7 +51,7 @@ export const media = {
     mobileSrc: 'VNMiNailSpa/hero-mobile',
     mobileWidth: 1200,
     mobileHeight: 1600,
-    video: '/hero.mp4',
+    video: 'VNMiNailSpa/hero',
     alt: 'The V&Mi Nail Spa studio interior in Boca Raton',
   },
 

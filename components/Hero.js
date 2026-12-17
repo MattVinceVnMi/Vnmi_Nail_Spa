@@ -9,6 +9,7 @@ import { media } from '@/data/media';
 import { Button } from '@/components/ui/Button';
 import { BookButton } from '@/components/ui/BookButton';
 import { ease } from '@/lib/motion';
+import { cloudinaryVideoUrl } from '@/lib/cloudinary-loader';
 
 /**
  * Full-bleed hero. Background is `media.hero` — a placeholder stock photo for
@@ -20,17 +21,28 @@ import { ease } from '@/lib/motion';
  * (`min-h-[92svh]` on the section), so it's the LCP element and reserves its
  * own box. Nothing shifts.
  *
- * `media.hero.video`, when set, plays full-bleed behind the copy on every
- * breakpoint — `src` is both its poster and its fallback whenever the gates
- * below say no: `prefers-reduced-motion` or a reported 2g/3g/Data-Saver
- * connection. Muted, looped, no controls — it's wallpaper, not content.
+ * `media.hero.video`, when set, is a Cloudinary video public ID played
+ * full-bleed over the image pair. The images always render underneath — they
+ * are the poster (no separate `poster` URL, so no second hero download) and
+ * the fallback whenever the gates below say no: `prefers-reduced-motion`, a
+ * reported 2g/3g/Data-Saver connection, or the video failing to load.
+ * Muted, looped, no controls — it's wallpaper, not content.
+ *
+ * Phones get a 9:16 centre crop at 540×960 rather than the landscape master:
+ * `object-cover` would crop to roughly that anyway, so they stop downloading
+ * pixels they never see. Desktop gets 720p.
  */
+
+const VIDEO_TRANSFORMS = {
+  mobile: ['c_fill', 'ar_9:16', 'g_center', 'h_960'],
+  desktop: ['c_limit', 'w_1280'],
+};
 
 const HEADLINE = ['Beautiful nails.', 'Thoughtful care.', 'Boca Raton.'];
 
 export function Hero() {
   const reduced = useReducedMotion();
-  const [videoOk, setVideoOk] = useState(false);
+  const [videoSrc, setVideoSrc] = useState(null);
   const { props: desktopHeroProps } = getImageProps({
     src: media.hero.src,
     alt: media.hero.alt,
@@ -56,7 +68,10 @@ export function Hero() {
     const conn = navigator.connection;
     if (conn && (conn.saveData || /2g|3g/.test(conn.effectiveType || ''))) return;
 
-    setVideoOk(true);
+    const phone = window.matchMedia('(max-width: 639px)').matches;
+    setVideoSrc(
+      cloudinaryVideoUrl(media.hero.video, phone ? VIDEO_TRANSFORMS.mobile : VIDEO_TRANSFORMS.desktop)
+    );
   }, [reduced]);
 
   const line = {
@@ -98,24 +113,22 @@ export function Hero() {
         animate={{ scale: 1 }}
         transition={{ duration: reduced ? 0 : 18, ease: 'linear' }}
       >
-        {videoOk ? (
+        <picture>
+          <source media="(max-width: 639px)" srcSet={mobileHeroProps.srcSet} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img {...desktopHeroProps} className="absolute inset-0 h-full w-full object-cover" />
+        </picture>
+        {videoSrc && (
           <video
             className="absolute inset-0 h-full w-full object-cover"
-            poster={desktopHeroProps.src}
+            src={videoSrc}
             autoPlay
             muted
             loop
             playsInline
             aria-hidden="true"
-          >
-            <source src={media.hero.video} type="video/mp4" />
-          </video>
-        ) : (
-          <picture>
-            <source media="(max-width: 639px)" srcSet={mobileHeroProps.srcSet} />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img {...desktopHeroProps} className="absolute inset-0 h-full w-full object-cover" />
-          </picture>
+            onError={() => setVideoSrc(null)}
+          />
         )}
       </motion.div>
 
