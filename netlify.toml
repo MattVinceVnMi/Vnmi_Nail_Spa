@@ -1,5 +1,10 @@
 [build]
 command = 'npm run build'
+# Stays `.next`, not `out`, even though next.config.mjs sets output: 'export'.
+# Netlify auto-installs the Next.js adapter for Next sites; in export mode it
+# reads the build config from `.next/` and then publishes `out/` itself as
+# static files — no server handler, no edge functions. Pointing this at `out`
+# makes the adapter fail with "does not contain expected Next.js build output".
 publish = '.next'
 
 [[plugins]]
@@ -9,3 +14,22 @@ package = '@netlify/plugin-nextjs'
   for = "/_next/static/*"
   [headers.values]
     cache-control = 'public, max-age=31536000, immutable'
+
+# Per-visitor rate limit — a guard against a single bot or scraper burning
+# bandwidth credits, not a cap on total traffic (Netlify has no such switch).
+# One page view pulls ~15–20 files from Netlify (HTML, JS, CSS, icons); all
+# images and the hero video come from Cloudinary and don't count. 300 requests
+# a minute per IP leaves room for reloads and for several phones sharing one
+# carrier/Wi-Fi IP. Over the limit → HTTP 429 for the rest of the window.
+# Free plan allows 2 rules per project; this uses 1.
+[[redirects]]
+  from = "/*"
+  to = "/:splat"
+  # Rewrite-to-self (200), never a 301: on a missing path a default-301
+  # self-redirect would loop. Existing files are served as normal.
+  status = 200
+
+  [redirects.rate_limit]
+    window_limit = 300
+    window_size = 60
+    aggregate_by = ["ip", "domain"]
